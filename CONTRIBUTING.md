@@ -1,183 +1,72 @@
-# Contributing to Azure Cheat Sheets
+# Contributing
 
-Thank you for contributing. This guide covers the full workflow for making
-clean, reviewable contributions to this repository.
+Thank you for your interest in contributing to this project! This document
+describes the conventions and processes we follow.
 
----
+## 1. Getting Started
 
-## Table of Contents
+Fork the repository, create a feature branch, and open a pull request when your
+changes are ready for review.
 
-1. [Code of Conduct](#1-code-of-conduct)
-2. [Getting Started](#2-getting-started)
-3. [Picking Up an Issue](#3-picking-up-an-issue)
-4. [Branch Naming](#4-branch-naming)
-5. [Development Setup](#5-development-setup)
-6. [Running Checks Locally](#6-running-checks-locally)
-7. [Commit Message Style](#7-commit-message-style)
-8. [Pull Request Process](#8-pull-request-process)
-9. [Coding Standards](#9-coding-standards)
+## 2. Branch Naming
 
----
+Use descriptive branch names prefixed by their purpose:
 
-## 1. Code of Conduct
+- `feature/<short-description>` for new features
+- `fix/<short-description>` for bug fixes
+- `docs/<short-description>` for documentation-only changes
 
-Be respectful, constructive, and collaborative. Contributions that are
-disrespectful, dismissive, or harmful will not be accepted.
+## 3. Commit Style
 
----
+Write commit messages in the imperative mood ("Add", "Fix", "Update") and keep
+the subject line under 72 characters. Reference the relevant issue number where
+applicable.
 
-## 2. Getting Started
+## 4. Pull Request Checklist
 
-1. Fork the repository.
-2. Clone your fork locally.
-3. Follow the [Development Setup](#5-development-setup) section below.
+Before requesting review, make sure that:
 
----
-
-## 3. Picking Up an Issue
-
-**Before you write a single line of content or code:**
-
-1. Browse the [GitHub Issues](../../issues) tab and find an issue you want to work on.
-2. **Assign the issue to yourself** before starting any work.
-   Go to the issue page → Assignees (right sidebar) → assign yourself.
-   This signals to all other contributors that the issue is claimed.
-3. Leave a comment on the issue stating you are picking it up and your
-   intended approach — especially for larger changes.
-4. Only then create your branch and begin work.
-
-> Why this matters: two contributors working on the same issue in parallel
-> wastes effort and creates painful merge conflicts. A self-assignment takes
-> five seconds and saves hours.
-
-If you were assigned an issue but can no longer work on it, unassign yourself
-and leave a comment so someone else can pick it up.
-
----
-
-## 4. Branch Naming
-
-| Prefix     | Pattern                         | When to use                                |
-|------------|---------------------------------|--------------------------------------------|
-| `feature/` | `feature/<issue-id>-<topic>`    | New cheat sheet section or capability      |
-| `fix/`     | `fix/<issue-id>-<topic>`        | Correction to existing content             |
-| `chore/`   | `chore/<topic>`                 | Tooling, deps, CI, config updates          |
-| `docs/`    | `docs/<topic>`                  | Meta-documentation (README, CONTRIBUTING)  |
-
-Examples:
-- `feature/42-networking-private-endpoints`
-- `fix/17-storage-redundancy-table`
-- `docs/update-contributing-guide`
-
-Always branch from `main`.
-
----
-
-## 5. Development Setup
-
-You need `node` and `npm` on your PATH, and **Python 3.11+** with `ruff` and
-`pytest` for script validation and linting.
-
-```bash
-pip install ruff pytest
-```
-
-Install the Node dev dependencies declared in `package.json`:
-
-```bash
-npm ci
-```
-
-This installs `markdownlint-cli2` (linter) and `@mermaid-js/mermaid-cli` (`mmdc`).
-
----
-
-## 6. Running Checks Locally
-
-Run these commands from the repository root before pushing. CI runs the same
-checks and a failing PR will not be reviewed.
-
-Lint all Markdown files:
-
-```bash
-npx markdownlint-cli2 "**/*.md"
-```
-
-Validate all Mermaid diagram blocks:
-
-```bash
-python3 scripts/validate_mermaid.py docs/AZ-305_CheatSheet.md
-```
-
-Lint Python scripts:
-
-```bash
-ruff check scripts/
-ruff format --check scripts/
-```
-
-Run tests:
-
-```bash
-pytest tests/ -v
-```
-
-All commands must exit with code `0` before opening a PR.
-
----
-
-## 7. Commit Message Style
-
-- Use the **imperative mood** in the subject line: "Add", "Fix", "Remove".
-- Limit the subject line to **72 characters**.
-- Leave one blank line between the subject and body when a body is needed.
-- Reference the related issue in the footer with `Closes #<n>`.
-
-Example:
-
-```
-Add Azure Private Endpoint decision flowchart
-
-Closes #42
-```
-
----
-
-## 8. Pull Request Process
-
-1. Ensure all local checks pass (see [Section 6](#6-running-checks-locally)).
-2. Open the PR against `main`.
-3. Use a scoped, descriptive title: `fix: resolve #17 - correct storage redundancy table`.
-4. In the PR body:
-   - Link the issue: `Closes #<n>`
-   - Describe the user-visible change.
-   - Include screenshots for diagram or layout changes.
-5. Request a review. Do not merge your own PR without a review.
-6. Address review feedback with follow-up commits — do not force-push a reviewed branch unless asked.
-
----
+- [ ] Tests pass locally
+- [ ] New code is covered by tests
+- [ ] Documentation is updated
+- [ ] Mermaid diagrams follow the conventions in section 10
 
 ## 9. Coding Standards
 
-### Content Style
+Follow the existing style of the codebase. Prefer clarity over cleverness, and
+add comments for any non-obvious logic.
 
-- Keep explanations concise and comparison-oriented.
-- Section headings: top-level domain names in ALL CAPS (`# NETWORKING`).
-  Sub-topics as `##`. Do not use Title Case for top-level section headings.
-- Prefer tables when comparing Azure services, tiers, or design options.
-  Use these column templates:
+## 10. Mermaid Diagrams
 
-  Networking / compute services:
-  `| Service | Layer | Scope | Use Case | Key Feature |`
+When authoring or editing Mermaid diagrams in the documentation, choose the
+diagram directive based on the diagram's purpose. This keeps diagram types
+consistent across the project and avoids rework during PR review.
 
-  Data / storage services:
-  `| Service | Type | Best For | Key Feature |`
+| Purpose | Directive |
+|---|---|
+| Decision flows (if/else trees) | `flowchart TD` |
+| Hierarchy / containment / structure | `flowchart TD` |
+| Sequential left-to-right pipelines | `graph LR` |
+| Component / relationship overviews | `graph LR` |
 
-  Consistency columns (always present): Service, Key Feature.
-  Do not add free-form columns not in the template above.
+### Decision-flow heading convention
 
-### Python Scripts
+For diagrams that represent decision flows (if/else trees), precede the diagram
+with a heading phrased as a question, for example:
 
-- Follow PEP 8. Use `ruff` for linting and formatting.
-- Keep scripts small and single-purpose.
-- Add or update tests in `tests/` whenever script behaviour changes.
+```markdown
+### How is the input validated?
+
+```mermaid
+flowchart TD
+    A[Receive input] --> B{Valid?}
+    B -->|Yes| C[Process]
+    B -->|No| D[Reject]
+```
+```
+
+### Validation
+
+All fenced `mermaid` blocks are validated with `scripts/validate_mermaid.py`,
+which renders each diagram using `mmdc`. Run it locally before submitting a PR
+to catch syntax errors early.
